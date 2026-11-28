@@ -6,6 +6,7 @@ import { useLingo, levelFromXp, today } from "@/lib/lingo/store";
 import { langName, makeT, type K } from "@/lib/lingo/i18n";
 import { sfx, stopSpeaking, unlockAudio } from "@/lib/voice";
 import { Settings } from "@/components/lingo/Settings";
+import { AccentMenu } from "@/components/lingo/AccentMenu";
 import { useCloudSync } from "@/lib/lingo/sync";
 import { touchPush } from "@/lib/reminders";
 import { ACHIEVEMENTS, achievementTitle, newlyUnlocked } from "@/lib/lingo/achievements";
@@ -104,7 +105,7 @@ export default function App() {
             <span key={bump} className="flex items-center gap-1 text-gem animate-pop" title="XP"><Gem className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" />{s.xp}</span>
             <button onClick={() => update({ rate: s.rate === 1 ? 0.8 : 1 })} className="min-h-11 shrink-0 rounded-lg border-2 border-border px-2 py-1 text-xs" title={t("speed")}>{s.rate === 1 ? "1.0×" : "0.8×"}</button>
             <AudioControls />
-            <button aria-label={t("settings")} onClick={() => setShowSettings(true)} className="min-h-11 min-w-11 shrink-0 rounded-lg p-2 md:hidden"><SettingsIcon className="h-6 w-6 text-muted-foreground" /></button>
+            <AccentMenu native={s.native} target={s.target} rate={s.rate} onOpenSettings={() => setShowSettings(true)} />
           </div>
         </div>
       </header>

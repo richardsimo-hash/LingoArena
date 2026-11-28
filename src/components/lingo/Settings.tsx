@@ -4,7 +4,7 @@ import type { CloudSync } from "@/lib/lingo/sync";
 import { X, Trash2, Apple } from "lucide-react";
 import { NATIVES, PERSONAS, TARGETS, type NativeLang } from "@/lib/lingo/content";
 import { DAILY_GOALS, defaultTarget, type Lingo } from "@/lib/lingo/store";
-import { getAccent, setAccent } from "@/lib/voice";
+import { accentOptions, getAccent, setAccent } from "@/lib/voice";
 import { langName, makeT, type K } from "@/lib/lingo/i18n";
 import { Btn } from "./ui";
 import { AudioDeviceSettings } from "./AudioDeviceSettings";
@@ -61,15 +61,9 @@ export function Settings({ lingo, cloud, onClose }: { lingo: Lingo; cloud: Cloud
           ))}
         </div>
 
-        <label className="mb-2 block text-xs font-extrabold uppercase text-muted-foreground">Speaking accent</label>
+        <label className="mb-2 block text-xs font-extrabold uppercase text-muted-foreground">{t("accent")}</label>
         <select value={accent} onChange={(e) => setAccentChoice(e.target.value)} className="mb-5 w-full rounded-2xl border-2 border-border bg-background p-3 font-bold">
-          {(target === "en" ? [["auto", "Auto"], ["en-US", "English — United States"], ["en-GB", "English — United Kingdom"], ["en-AU", "English — Australia"], ["en-IN", "English — India"]]
-            : target === "es" ? [["auto", "Auto"], ["es-ES", "Español — España"], ["es-MX", "Español — México"], ["es-AR", "Español — Argentina"], ["es-DO", "Español — República Dominicana"]]
-            : target === "pt" ? [["auto", "Auto"], ["pt-BR", "Português — Brasil"], ["pt-PT", "Português — Portugal"]]
-            : target === "fr" ? [["auto", "Auto"], ["fr-FR", "Français — France"], ["fr-CA", "Français — Canada"]]
-            : target === "de" ? [["auto", "Auto"], ["de-DE", "Deutsch — Deutschland"], ["de-AT", "Deutsch — Österreich"]]
-            : target === "it" ? [["auto", "Auto"], ["it-IT", "Italiano — Italia"]]
-            : [["auto", "Auto"], ["ja-JP", "日本語 — 日本"]]).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          {accentOptions(target).map((o) => <option key={o.value} value={o.value}>{o.flag} {o.label}</option>)}
         </select>
 
         <label className="mb-2 block text-xs font-extrabold uppercase text-muted-foreground">{t("dailyGoal")}</label>

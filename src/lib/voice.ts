@@ -262,8 +262,24 @@ export function unlockAudio(): Promise<boolean> {
 function normalizeLocale(locale: string) { return locale.replace("_", "-").toLowerCase(); }
 const ACCENT_KEY_PREFIX = "lingoarena-accent-";
 
+/** Accent choices per target language, shared by Settings and the header accent menu. */
+export const ACCENT_OPTIONS: Record<string, { value: string; label: string; flag: string }[]> = {
+  en: [{ value: "en-US", label: "English — United States", flag: "🇺🇸" }, { value: "en-GB", label: "English — United Kingdom", flag: "🇬🇧" }, { value: "en-AU", label: "English — Australia", flag: "🇦🇺" }, { value: "en-IN", label: "English — India", flag: "🇮🇳" }],
+  es: [{ value: "es-ES", label: "Español — España", flag: "🇪🇸" }, { value: "es-MX", label: "Español — México", flag: "🇲🇽" }, { value: "es-AR", label: "Español — Argentina", flag: "🇦🇷" }, { value: "es-DO", label: "Español — República Dominicana", flag: "🇩🇴" }],
+  pt: [{ value: "pt-BR", label: "Português — Brasil", flag: "🇧🇷" }, { value: "pt-PT", label: "Português — Portugal", flag: "🇵🇹" }],
+  fr: [{ value: "fr-FR", label: "Français — France", flag: "🇫🇷" }, { value: "fr-CA", label: "Français — Canada", flag: "🇨🇦" }],
+  de: [{ value: "de-DE", label: "Deutsch — Deutschland", flag: "🇩🇪" }, { value: "de-AT", label: "Deutsch — Österreich", flag: "🇦🇹" }],
+  it: [{ value: "it-IT", label: "Italiano — Italia", flag: "🇮🇹" }],
+  ja: [{ value: "ja-JP", label: "日本語 — 日本", flag: "🇯🇵" }],
+};
+export function accentOptions(language: string) {
+  return [{ value: "auto", label: "Auto", flag: "🌐" }, ...(ACCENT_OPTIONS[language] ?? [])];
+}
+export const ACCENT_EVENT = "lingoarena-accent-change";
+
 export function setAccent(language: string, accent: string) {
   try { localStorage.setItem(`${ACCENT_KEY_PREFIX}${language}`, accent); } catch { /* storage may be unavailable */ }
+  try { window.dispatchEvent(new CustomEvent(ACCENT_EVENT, { detail: { language, accent } })); } catch { /* non-browser */ }
 }
 export function getAccent(language: string): string {
   try { return localStorage.getItem(`${ACCENT_KEY_PREFIX}${language}`) || "auto"; } catch { return "auto"; }
