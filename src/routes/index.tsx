@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { Flame, Gem, Settings as SettingsIcon, Map, Mic, Swords, BarChart3, MessageCircle, Zap } from "lucide-react";
+import { Flame, Gem, Menu as MenuIcon, Settings as SettingsIcon, Map, Mic, Swords, BarChart3, MessageCircle, Zap } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { NATIVES, TARGETS, type NativeLang, type TargetLang } from "@/lib/lingo/content";
 import { useLingo, levelFromXp, today } from "@/lib/lingo/store";
@@ -105,7 +105,10 @@ export default function App() {
             <span key={bump} className="flex items-center gap-1 text-gem animate-pop" title="XP"><Gem className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" />{s.xp}</span>
             <button onClick={() => update({ rate: s.rate === 1 ? 0.8 : 1 })} className="min-h-11 shrink-0 rounded-lg border-2 border-border px-2 py-1 text-xs" title={t("speed")}>{s.rate === 1 ? "1.0×" : "0.8×"}</button>
             <AudioControls />
-            <AccentMenu native={s.native} target={s.target} rate={s.rate} onOpenSettings={() => setShowSettings(true)} />
+            <div className="flex shrink-0 items-center gap-1.5">
+              <AccentMenu native={s.native} target={s.target} rate={s.rate} onOpenSettings={() => setShowSettings(true)} />
+              <button aria-label={t("settings")} title={t("settings")} onClick={() => setShowSettings(true)} className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-lg border-2 border-border p-2 md:hidden"><MenuIcon className="h-6 w-6 text-muted-foreground" /></button>
+            </div>
           </div>
         </div>
       </header>

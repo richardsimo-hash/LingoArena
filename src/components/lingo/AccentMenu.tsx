@@ -52,7 +52,7 @@ export function AccentMenu({ native, target, rate, onOpenSettings }: { native: N
       <button aria-label={t("accent")} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)} title={`${t("accent")}: ${current.label}`}
         className={cn("flex min-h-11 min-w-11 items-center gap-1 rounded-lg border-2 px-2 py-1 text-sm", open ? "border-primary bg-accent" : "border-border")}>
         <span aria-hidden className="text-lg leading-none">{current.flag}</span>
-        <span className="text-xs">{accent === "auto" ? "Auto" : accent.slice(3)}</span>
+        <span className="hidden text-xs min-[380px]:inline">{accent === "auto" ? "Auto" : accent.slice(3)}</span>
       </button>
       {open && (
         <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border-2 border-border bg-card p-2 shadow-xl animate-in zoom-in-95">
